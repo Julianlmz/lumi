@@ -1,0 +1,124 @@
+:root {
+    --rosa: #C99A87;
+    --blush: #E3C4B8;
+    --beige: #DDCABB;
+    --arena: #D2B7A2;
+    --taupe: #AF957E;
+
+    --crema: #FBF6F2;
+    --cafe: #4A3B35;
+    --rosa-oscuro: #A0705E;
+
+    --borde: #EADFD5;
+    --blanco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--crema);
+    color: var(--cafe);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+.logo {
+    font-family: 'Fraunces', serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: var(--crema);
+    border-bottom: 1px solid var(--borde);
+    z-index: 10;
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    color: var(--rosa-oscuro);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav ul a:hover {
+    color: var(--rosa-oscuro);
+}
+
+section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 6rem 1.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--rosa);
+    color: var(--cafe);
+    padding: 0.8rem 2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.boton:hover {
+    background: var(--cafe);
+    color: var(--blanco);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borde);
+}
