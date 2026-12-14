@@ -5,10 +5,9 @@
     --arena: #D2B7A2;
     --taupe: #AF957E;
 
-    --crema: #FBF6F2;
-    --cafe: #4A3B35;
-    --rosa-oscuro: #A0705E;
-
+    --crema: #FBF6F2;     
+    --cafe: #4A3B35;       
+    --rosa-oscuro: #A0705E;   
     --borde: #EADFD5;
     --blanco: #FFFFFF;
 }
@@ -30,9 +29,7 @@ body {
     line-height: 1.6;
 }
 
-h1,
-h2,
-.logo {
+h1, h2, h3, .logo {
     font-family: 'Fraunces', serif;
 }
 
@@ -114,6 +111,56 @@ h2 {
 .boton:hover {
     background: var(--cafe);
     color: var(--blanco);
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(74, 59, 53, 0.08);
+    transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.foto {
+    aspect-ratio: 1 / 1;
+    background: var(--blush);
+}
+
+.info {
+    padding: 1.5rem;
+}
+
+.info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.info p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.precio {
+    display: block;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--rosa-oscuro);
+    margin-bottom: 1rem;
+}
+
+.tarjeta .boton {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.9rem;
 }
 
 footer {
