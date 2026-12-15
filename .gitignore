@@ -1,1 +1,9 @@
+# Fotos de inspiración (no son de Lumi)
 referencias/
+
+# Herramientas de IA y skills (configuración local, no es parte de la página)
+.agents/
+.claude/
+.codex/
+.junie/
+skills-lock.json
