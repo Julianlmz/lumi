@@ -2,6 +2,7 @@ const contenedor = document.querySelector(".productos");
 const botonVerMas = document.querySelector(".ver-mas");
 const filtros = document.querySelector(".filtros");
 const estadoFiltros = document.querySelector(".filtros-estado");
+const seccionCatalogo = document.querySelector("#catalogo");
 const VISIBLES_AL_INICIO = 8;
 const TODOS = "Todos";
 
@@ -87,7 +88,7 @@ function crearTarjeta(producto) {
             <div class="info">
                 <h3>${producto.nombre}</h3>
                 <span class="precio">${formatearPrecio(producto.precio)}</span>
-                <a href="${enlace}" class="boton" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                <a href="${enlace}" class="btn btn--secondary" target="_blank" rel="noopener">Pedir este diseño</a>
             </div>
         </article>
     `;
@@ -114,6 +115,9 @@ function mostrarCatalogo() {
     contenedor.classList.toggle("recortado", recortar);
     botonVerMas.hidden = !recortar;
     botonVerMas.textContent = `Ver todos los diseños (${productos.length})`;
+
+    // La sección mide dos pantallas con 8 diseños; si se muestran más, crece con ellos
+    seccionCatalogo.classList.toggle("catalogo--crece", !recortar && lista.length > VISIBLES_AL_INICIO);
 }
 
 function crearFiltros() {
@@ -153,10 +157,13 @@ function crearFiltros() {
 botonVerMas.addEventListener("click", () => {
     if (listaAbierta) return; // evita un doble toque mientras el botón se desvanece
     listaAbierta = true;
+    // En computador se ven 8 al inicio y en celular 4: se cuentan las que ya estaban a la vista
+    const yaVisibles = tarjetasVisibles().length;
     contenedor.classList.remove("recortado");
+    seccionCatalogo.classList.add("catalogo--crece");
 
-    // Solo las tarjetas nuevas (de la 9 en adelante) entran; las que ya se veían no se mueven
-    animarEntrada(tarjetasVisibles(VISIBLES_AL_INICIO));
+    // Solo las tarjetas nuevas entran; las que ya se veían no se mueven
+    animarEntrada(tarjetasVisibles(yaVisibles));
 
     // El botón se despide con un desvanecido corto y luego deja de ocupar espacio
     if (movimientoReducido.matches) {
@@ -184,6 +191,19 @@ function revisarDesbordeFiltros() {
 filtros.addEventListener("scroll", revisarDesbordeFiltros, { passive: true });
 window.addEventListener("resize", revisarDesbordeFiltros);
 revisarDesbordeFiltros();
+
+// Enlaces que llevan a una categoría (menú y pie de página): abren el catálogo con ese filtro
+document.querySelectorAll("[data-ir-categoria]").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+        const chip = filtros.querySelector(`[data-categoria="${enlace.dataset.irCategoria}"]`);
+        if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
+    });
+});
+
+// El número de diseños del aviso del inicio se cuenta solo
+document.querySelectorAll("[data-total-disenos]").forEach((el) => {
+    el.textContent = productos.length;
+});
 
 // Botones fuera del catálogo (como "Contar mi idea"): el mensaje va en data-whatsapp
 document.querySelectorAll("[data-whatsapp]").forEach((boton) => {

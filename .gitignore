@@ -9,3 +9,7 @@ referencias/
 skills-lock.json
 
 .impeccable/
+
+# Datos de trabajo de taste-skill
+.taste-skill/
+shots/
