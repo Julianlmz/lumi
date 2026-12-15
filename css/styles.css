@@ -132,8 +132,28 @@ h2 {
 }
 
 .foto {
+    display: block;
+    width: 100%;
     aspect-ratio: 1 / 1;
+    object-fit: cover;
     background: var(--blush);
+}
+
+.aviso {
+    text-align: center;
+    max-width: 600px;
+    margin: -0.5rem auto 2.5rem;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.categoria {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rosa-oscuro);
+    margin-bottom: 0.25rem;
 }
 
 .info {
