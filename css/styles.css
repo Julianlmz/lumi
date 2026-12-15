@@ -303,6 +303,26 @@ h2 {
     color: var(--rosa-oscuro);
 }
 
+/* ===== Contacto ===== */
+.contacto {
+    text-align: center;
+}
+
+.contacto p {
+    max-width: 45ch;
+    margin: 0 auto 1.75rem;
+    font-size: 1.1rem;
+}
+
+.contacto .boton-oscuro {
+    display: inline-block;
+}
+
+.contacto .contacto-numero {
+    margin: 1.25rem auto 0;
+    font-size: 0.95rem;
+}
+
 footer {
     text-align: center;
     padding: 2rem;
