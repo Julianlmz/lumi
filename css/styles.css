@@ -84,20 +84,114 @@ h2 {
     margin-bottom: 1.5rem;
 }
 
+/* ===== Hero: texto grande + ovillo con ganchillo + borde de cadenetas ===== */
 .hero {
-    text-align: center;
-    padding: 6rem 1.5rem;
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    padding: 4.5rem 1.5rem 3.5rem;
 }
 
 .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.2;
-    margin-bottom: 1rem;
+    font-size: clamp(2.6rem, 9vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    max-width: 11ch;
+    margin-bottom: 1.25rem;
+}
+
+.hero-acento {
+    color: var(--rosa-oscuro);
+    white-space: nowrap;
 }
 
 .hero p {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     margin-bottom: 2rem;
+}
+
+.ovillo {
+    order: -1;
+    justify-self: end;
+    width: min(46vw, 210px);
+    height: auto;
+    margin-bottom: -1rem;
+    overflow: visible;
+}
+
+.ovillo-fondo {
+    fill: var(--rosa);
+}
+
+.ovillo-vueltas ellipse {
+    fill: none;
+    stroke: var(--rosa-oscuro);
+    stroke-width: 3;
+    opacity: 0.45;
+}
+
+.ovillo-brillo ellipse {
+    fill: none;
+    stroke: var(--blush);
+    stroke-width: 3;
+}
+
+.ovillo-contorno {
+    fill: none;
+    stroke: var(--rosa-oscuro);
+    stroke-width: 3;
+}
+
+.ovillo-hebra {
+    fill: none;
+    stroke: var(--rosa-oscuro);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.ganchillo line,
+.ganchillo path {
+    fill: none;
+    stroke: var(--cafe);
+    stroke-linecap: round;
+}
+
+.ganchillo line {
+    stroke-width: 8;
+}
+
+.ganchillo path {
+    stroke-width: 5;
+}
+
+/* Cadeneta: la primera puntada del crochet, como borde al pie del hero */
+.hero::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: 16px;
+    margin-top: 2.5rem;
+    background-color: var(--rosa-oscuro);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cellipse cx='12' cy='8' rx='12.5' ry='5.5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") left center / 24px 16px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cellipse cx='12' cy='8' rx='12.5' ry='5.5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") left center / 24px 16px;
+    -webkit-mask-repeat: round no-repeat;
+    mask-repeat: round no-repeat;
+    opacity: 0.6;
+}
+
+@media (min-width: 760px) {
+    .hero {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 3rem;
+        padding: 6rem 1.5rem 4rem;
+    }
+
+    .ovillo {
+        order: 0;
+        justify-self: center;
+        width: 100%;
+        max-width: 340px;
+        margin: 0;
+    }
 }
 
 .boton {

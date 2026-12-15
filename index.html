@@ -36,9 +36,40 @@
 
     <main>
         <section class="hero">
-            <h1>Crochet hecho a mano con amor 🧶</h1>
-            <p>Piezas únicas tejidas una a una.</p>
-            <a href="#catalogo" class="boton">Ver catálogo</a>
+            <div class="hero-texto">
+                <h1>Crochet hecho a mano <span class="hero-acento">con amor</span></h1>
+                <p>Piezas únicas tejidas una a una.</p>
+                <a href="#catalogo" class="boton boton-oscuro">Ver catálogo</a>
+            </div>
+
+            <!-- Ilustración: ovillo con ganchillo y una hebra suelta (solo decoración) -->
+            <svg class="ovillo" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+                <defs>
+                    <clipPath id="ovillo-borde">
+                        <circle cx="175" cy="150" r="108" />
+                    </clipPath>
+                </defs>
+                <path class="ovillo-hebra" d="M92 205 C52 236 14 214 30 186 C46 160 82 178 70 214 C60 246 26 270 4 296" />
+                <circle class="ovillo-fondo" cx="175" cy="150" r="108" />
+                <g clip-path="url(#ovillo-borde)">
+                    <g class="ovillo-vueltas" transform="rotate(-32 175 150)">
+                        <ellipse cx="175" cy="150" rx="112" ry="22" />
+                        <ellipse cx="175" cy="150" rx="112" ry="48" />
+                        <ellipse cx="175" cy="150" rx="112" ry="74" />
+                        <ellipse cx="175" cy="150" rx="112" ry="100" />
+                    </g>
+                    <g class="ovillo-brillo" transform="rotate(58 175 150)">
+                        <ellipse cx="175" cy="210" rx="34" ry="112" />
+                        <ellipse cx="175" cy="210" rx="62" ry="112" />
+                        <ellipse cx="175" cy="210" rx="90" ry="112" />
+                    </g>
+                </g>
+                <circle class="ovillo-contorno" cx="175" cy="150" r="108" />
+                <g class="ganchillo">
+                    <line x1="196" y1="118" x2="296" y2="22" />
+                    <path d="M296 22 C304 12 300 4 290 8" />
+                </g>
+            </svg>
         </section>
 
         <section id="a-tu-gusto" class="encargo" aria-labelledby="encargo-titulo">
