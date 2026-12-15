@@ -284,6 +284,25 @@ h2 {
     font-size: 0.9rem;
 }
 
+/* ===== Sobre Lumi ===== */
+.sobre-texto {
+    max-width: 60ch;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.sobre-texto p + p {
+    margin-top: 1.25rem;
+}
+
+.sobre-cierre {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--rosa-oscuro);
+}
+
 footer {
     text-align: center;
     padding: 2rem;
