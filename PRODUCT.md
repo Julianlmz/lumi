@@ -47,7 +47,8 @@ A one-page catalog for Lumi, a handmade crochet business in Colombia. It shows w
 - Name: **Lumi**. Tagline in use: "Crochet hecho a mano con amor".
 - Voice: warm, simple, plain Spanish, speaking directly to the buyer.
 - Palette "Blush + Beige", chosen by the owner: variables in `:root` of `css/styles.css` (`--rosa`, `--blush`, `--beige`, `--arena`, `--taupe`, plus `--crema`, `--cafe`, `--rosa-oscuro`). Keep it.
-- Assets: `img/favicon.svg` (logo), `img/share.jpg` (1200×630 link preview), the yarn-ball-and-hook SVG and the chain-stitch (cadeneta) divider.
+- Logo (chosen by the owner): the word "Lumi" with two cats playing with a strand of yarn, a yarn ball and a crochet hook: `img/logo-lumi.webp` (and `img/logo-lumi-claro.webp`, cream, for dark grounds). Icon: one of the two cats, `img/favicon-32.png`, `img/apple-touch-icon.png`, `img/icono-lumi-96.png`. Do not replace or redraw it.
+- Other assets: `img/share.jpg` (1200×630 link preview), the yarn-ball-and-hook SVG and the chain-stitch (cadeneta) divider.
 
 ## Story
 

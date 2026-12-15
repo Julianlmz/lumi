@@ -209,3 +209,29 @@ document.querySelectorAll("[data-total-disenos]").forEach((el) => {
 document.querySelectorAll("[data-whatsapp]").forEach((boton) => {
     boton.href = enlaceWhatsApp(boton.dataset.whatsapp);
 });
+
+// En computador, el botón "Pedir por WhatsApp" del menú se esconde mientras se ve el del hero
+// (así nunca hay dos botones iguales a la vista). Sin JavaScript, el del menú siempre se ve.
+const botonHero = document.querySelector(".hero .btn--primary");
+if (botonHero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entrada]) => {
+        document.documentElement.classList.toggle("boton-hero-visible", entrada.isIntersecting);
+    }, { rootMargin: "-72px 0px 0px 0px" }).observe(botonHero);
+}
+
+// "Cómo pedir" en celular y tablet: el efecto de scroll fijo solo existe en computador
+// (fijar la pantalla en un celular incomoda al deslizar). Aquí, cada paso aparece suave
+// a medida que llega a la pantalla.
+const seccionPasos = document.getElementById("como-pedir");
+if (seccionPasos && "IntersectionObserver" in window) {
+    seccionPasos.classList.add("pasos-animados");
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("paso-visible");
+                observador.unobserve(entrada.target);
+            }
+        });
+    }, { threshold: 0.25 });
+    seccionPasos.querySelectorAll(".mo-pc__step").forEach((paso) => observador.observe(paso));
+}

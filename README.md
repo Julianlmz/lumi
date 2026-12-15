@@ -21,6 +21,7 @@ Página web de **Lumi**, un emprendimiento de crochet hecho a mano por encargo e
 | `js/main.js` | Arma las tarjetas, los filtros por categoría, el botón "Ver todos" y los enlaces de WhatsApp. |
 | `assets/` | Kit de taste-skill (estructura, animaciones, componentes). No hace falta tocarlo. |
 | `img/amigurumis/`, `img/accesorios/`, `img/hogar-y-vida/` | Fotos del catálogo, una carpeta por categoría. |
+| `img/logo-lumi.webp` | El logo de Lumi (versión clara para fondos oscuros: `logo-lumi-claro.webp`). Los íconos de la pestaña y del celular son `favicon-32.png` y `apple-touch-icon.png`. |
 | `img/share.jpg` | Imagen que aparece al compartir el link por WhatsApp o redes (1200×630). |
 | `PRODUCT.md` | Descripción del negocio para las herramientas de IA (Impeccable). |
 

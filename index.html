@@ -18,7 +18,8 @@
 <meta property="og:site_name" content="Lumi">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#FBF6F2">
 <link rel="canonical" href="https://julianlmz.github.io/lumi/">
 <meta name="site-kind" content="other">
@@ -45,13 +46,13 @@
 <!-- type: product (site-kind other)
      deal: hero product (escenario con fotos a su tamaño real), nav nav-mega -> nav-cards (una página de tres
      secciones no tiene columnas de enlaces), close close-photo -> close-word sin el nombre (no hay una foto
-     grande propia), footer footer-dark, rhythm brand-band, buttons solid, mark: el logo propio (img/favicon.svg)
+     grande propia), footer footer-dark, rhythm brand-band, buttons solid, mark: el logo de Lumi (img/logo-lumi.webp, las dos gatitas)
      moments: pinned-chapters en #como-pedir (los tres pasos del pedido junto a una sola imagen) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top"><img class="logo-lumi" src="img/favicon.svg" alt="" width="28" height="28">Lumi</a>
+    <a class="nav__logo" href="#top"><img class="logo-lumi" src="img/logo-lumi.webp" alt="Lumi" width="673" height="418"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="#catalogo">Catálogo <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -94,33 +95,29 @@
 </header>
 
 <main id="top">
-  <!-- HERO: la fila de títulos arriba y, debajo, las piezas a su tamaño real (las fotos actuales miden
-       unos 300 px: más grandes se verían borrosas). Cuando lleguen las fotos propias de Lumi, este
-       escenario puede pasar a una sola foto grande. -->
-  <section class="hero hero--product hero--lumi" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <p class="hero-notice"><span data-total-disenos>42</span> diseños en el catálogo. Fotos de referencia: cada pieza se teje por encargo.</p>
-          <h1 id="hero-h">Crochet tejido a mano, por encargo</h1>
-          <p class="hero__lead" id="hero-lead">Elige un diseño del catálogo o cuéntanos tu idea. Acordamos colores, tamaño y precio por WhatsApp y lo tejemos para ti en Colombia.</p>
+  <!-- HERO: misma composición que la imagen para compartir (img/share.jpg):
+       a la izquierda el mensaje y un solo botón principal; a la derecha cuatro piezas grandes. -->
+  <section class="hero hero--lumi" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hl">
+        <div class="hl__texto">
+          <p class="hl__aviso"><span data-total-disenos>42</span> diseños · fotos de referencia · cada pieza se teje por encargo</p>
+          <h1 id="hero-h">Crochet tejido a mano, <em>por encargo</em></h1>
+          <p class="hl__lead">Amigurumis, accesorios y detalles para el hogar. Elige un diseño o cuéntanos tu idea: acordamos colores, tamaño y precio por WhatsApp, y lo tejemos para ti.</p>
+          <div class="hl__acciones">
+            <a class="btn btn--primary" data-whatsapp="Hola Lumi, quiero hacer un pedido: " href="#contacto" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <a class="hl__link" href="#catalogo">Ver el catálogo</a>
+          </div>
         </div>
-        <div class="btn-row" id="hero-acciones">
-          <a class="btn btn--primary" data-whatsapp="Hola Lumi, quiero hacer un pedido: " href="#contacto" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn btn--secondary" href="#catalogo">Ver el catálogo</a>
+        <div class="hl__fotos" id="hero-piezas" data-enter-media>
+          <img src="img/hogar-y-vida/posavasos-gato.jpg" alt="Posavasos de crochet con forma de gato" fetchpriority="high">
+          <img src="img/amigurumis/durazno.jpg" alt="Durazno de crochet con hojas verdes">
+          <img src="img/accesorios/matera-flor-rosada.jpg" alt="Matera tejida con una flor rosada">
+          <img src="img/amigurumis/cerdito-corazon.jpg" alt="Cerdito de crochet con un corazón">
         </div>
       </div>
-      <div class="hero__stage hero__wall" id="hero-piezas" data-enter-media>
-        <img src="img/amigurumis/durazno.jpg" alt="Durazno de crochet con hojas verdes" fetchpriority="high">
-        <img src="img/amigurumis/cerdito-corazon.jpg" alt="Cerdito de crochet con un corazón">
-        <img src="img/accesorios/matera-flor-rosada.jpg" alt="Matera tejida con una flor rosada">
-        <img src="img/amigurumis/pina.jpg" alt="Piña de crochet con cara sonriente">
-        <img src="img/amigurumis/ballena-rosada.jpg" alt="Ballena rosada de crochet">
-        <img src="img/accesorios/aretes-mono.jpg" alt="Aretes de moño tejidos en crochet">
-        <img src="img/accesorios/llavero-fresas.jpg" alt="Llavero de fresas tejido en crochet">
-        <img src="img/amigurumis/vaca-corazon.jpg" alt="Vaca de crochet con un corazón">
-      </div>
-    </div></div>
+      <div class="hl__cadeneta" aria-hidden="true"></div>
+    </div>
   </section>
 
   <!-- PEDIDO PERSONALIZADO: la banda de marca (rhythm brand-band) -->
@@ -155,7 +152,17 @@
           <li class="mo-pc__step">
             <h3>1. Eliges un diseño o nos cuentas tu idea</h3>
             <p>Toca “Pedir este diseño” en el catálogo, o escríbenos qué quieres que tejamos.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit"><img class="paso-foto" src="img/accesorios/llavero-medusa.jpg" alt="Llavero de medusa tejido en crochet" loading="lazy"></figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <!-- Paso 1: una tarjeta del catálogo, con el botón que hay que tocar -->
+              <div class="paso-tarjeta" role="img" aria-label="Tarjeta del catálogo: Llavero de medusa, con el botón Pedir este diseño">
+                <img src="img/accesorios/llavero-medusa.jpg" alt="" loading="lazy">
+                <div class="paso-tarjeta__info">
+                  <span class="paso-tarjeta__nombre">Llavero de medusa</span>
+                  <span class="paso-tarjeta__precio">Precio a consultar</span>
+                  <span class="paso-tarjeta__btn">Pedir este diseño<span class="paso-toque" aria-hidden="true"></span></span>
+                </div>
+              </div>
+            </figure>
           </li>
           <li class="mo-pc__step">
             <h3>2. Se abre WhatsApp con tu mensaje listo</h3>
@@ -163,7 +170,7 @@
             <figure class="mo-pc__visual mo-pc__visual--lit">
               <div class="ui ui-panel ui-chat chat-lumi" role="img" aria-label="Chat de WhatsApp con el mensaje: Hola Lumi, me interesa este producto: Llavero de medusa">
                 <div class="ui-head">
-                  <img class="chat-lumi__av" src="img/favicon.svg" alt="" width="24" height="24">
+                  <img class="chat-lumi__av" src="img/icono-lumi-96.png" alt="" width="24" height="24">
                   <div class="ui-title">Lumi</div>
                   <span class="ui-spacer"></span>
                 </div>
@@ -180,7 +187,21 @@
           <li class="mo-pc__step">
             <h3>3. Acordamos colores, tamaño y precio</h3>
             <p>Cuando estés de acuerdo, empezamos a tejer tu pieza a mano.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit"><img class="paso-foto" src="img/accesorios/cruz-rosada.jpg" alt="Cruz rosada tejida en crochet" loading="lazy"></figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <!-- Paso 3: la conversación sigue y se acuerdan los detalles -->
+              <div class="ui ui-panel ui-chat chat-lumi chat-lumi--charla" role="img" aria-label="Chat: Lumi pregunta qué colores te gustarían, respondes rosado y blanco, y Lumi confirma que te enviará tamaño y precio antes de tejer">
+                <div class="ui-head">
+                  <img class="chat-lumi__av" src="img/icono-lumi-96.png" alt="" width="24" height="24">
+                  <div class="ui-title">Lumi</div>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-chat__body">
+                  <div class="ui-msg chat-lumi__ella"><span class="ui-msg__text">¡Hola! Claro que sí 🧶 ¿Qué colores te gustarían?</span></div>
+                  <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Rosado y blanco, por favor</span></div>
+                  <div class="ui-msg chat-lumi__ella"><span class="ui-msg__text">¡Perfecto! Te confirmo tamaño y precio, y empiezo a tejerlo.</span></div>
+                </div>
+              </div>
+            </figure>
           </li>
         </ol>
       </div>
@@ -218,23 +239,8 @@
           <p class="sobre-cierre">Hoy, Lumi es un pedacito de mi historia convertido en amor hecho a mano.</p>
         </div>
         <div class="span-6 start-7 sobre-ilustracion">
-          <!-- Ilustración de Lumi: ovillo con ganchillo y una hebra suelta (decoración) -->
-          <svg class="ovillo" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
-            <defs><clipPath id="ovillo-borde"><circle cx="175" cy="150" r="108" /></clipPath></defs>
-            <path class="ovillo-hebra" d="M92 205 C52 236 14 214 30 186 C46 160 82 178 70 214 C60 246 26 270 4 296" />
-            <circle class="ovillo-fondo" cx="175" cy="150" r="108" />
-            <g clip-path="url(#ovillo-borde)">
-              <g class="ovillo-vueltas" transform="rotate(-32 175 150)">
-                <ellipse cx="175" cy="150" rx="112" ry="22" /><ellipse cx="175" cy="150" rx="112" ry="48" />
-                <ellipse cx="175" cy="150" rx="112" ry="74" /><ellipse cx="175" cy="150" rx="112" ry="100" />
-              </g>
-              <g class="ovillo-brillo" transform="rotate(58 175 150)">
-                <ellipse cx="175" cy="210" rx="34" ry="112" /><ellipse cx="175" cy="210" rx="62" ry="112" /><ellipse cx="175" cy="210" rx="90" ry="112" />
-              </g>
-            </g>
-            <circle class="ovillo-contorno" cx="175" cy="150" r="108" />
-            <g class="ganchillo"><line x1="196" y1="118" x2="296" y2="22" /><path d="M296 22 C304 12 300 4 290 8" /></g>
-          </svg>
+          <!-- El logo de Lumi: las dos gatitas que inspiraron el nombre -->
+          <img class="ovillo logo-grande" src="img/logo-lumi.webp" alt="Logo de Lumi: dos gatitas jugando con un hilo de lana" width="673" height="418" loading="lazy">
         </div>
       </div>
     </div>
@@ -256,7 +262,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img class="logo-lumi" src="img/favicon.svg" alt="" width="28" height="28">Lumi</a>
+          <a class="nav__logo" href="#top"><img class="logo-lumi logo-lumi--pie" src="img/logo-lumi-claro.webp" alt="Lumi" width="673" height="418"></a>
           <p class="footer__lede">Crochet hecho a mano en Colombia, por encargo.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Catálogo</h3><ul><li><a href="#catalogo" data-ir-categoria="Amigurumis">Amigurumis</a></li><li><a href="#catalogo" data-ir-categoria="Accesorios">Accesorios</a></li><li><a href="#catalogo" data-ir-categoria="Hogar y vida">Hogar y vida</a></li></ul></div>
