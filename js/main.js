@@ -6,7 +6,7 @@ function formatearPrecio(precio) {
 }
 
 function crearTarjeta(producto) {
-    const mensaje = encodeURIComponent(`Hola Lumi, me interesa el ${producto.nombre}`);
+    const mensaje = encodeURIComponent(`Hola Lumi, me interesa este producto: ${producto.nombre}`);
     const enlace = `https://wa.me/${WHATSAPP}?text=${mensaje}`;
 
     return `
