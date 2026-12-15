@@ -1,4 +1,10 @@
 const contenedor = document.querySelector(".productos");
+const botonVerMas = document.querySelector(".ver-mas");
+const VISIBLES_AL_INICIO = 8;
+
+// Si todos los productos son de la misma categoría, no tiene sentido mostrar la etiqueta
+const categorias = new Set(productos.map((producto) => producto.categoria));
+const mostrarCategoria = categorias.size > 1;
 
 function formatearPrecio(precio) {
     if (precio === null) return "Precio a consultar";
@@ -16,16 +22,28 @@ function crearTarjeta(producto) {
         <article class="tarjeta">
             <img class="foto" src="${producto.imagen}" alt="${producto.nombre} tejido en crochet" loading="lazy">
             <div class="info">
-                <span class="categoria">${producto.categoria}</span>
+                ${mostrarCategoria ? `<span class="categoria">${producto.categoria}</span>` : ""}
                 <h3>${producto.nombre}</h3>
                 <span class="precio">${formatearPrecio(producto.precio)}</span>
-                <a href="${enlace}" class="boton" target="_blank">Pedir por WhatsApp</a>
+                <a href="${enlace}" class="boton" target="_blank" rel="noopener">Pedir por WhatsApp</a>
             </div>
         </article>
     `;
 }
 
 contenedor.innerHTML = productos.map(crearTarjeta).join("");
+
+// "Ver más": al inicio solo se ven algunos productos, el resto aparece con el botón
+if (productos.length > VISIBLES_AL_INICIO) {
+    contenedor.classList.add("recortado");
+    botonVerMas.textContent = `Ver todos los diseños (${productos.length})`;
+    botonVerMas.hidden = false;
+
+    botonVerMas.addEventListener("click", () => {
+        contenedor.classList.remove("recortado");
+        botonVerMas.hidden = true;
+    });
+}
 
 // Botones fuera del catálogo (como "Contar mi idea"): el mensaje va en data-whatsapp
 document.querySelectorAll("[data-whatsapp]").forEach((boton) => {
