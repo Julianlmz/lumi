@@ -30,7 +30,7 @@ A one-page catalog for Lumi, a handmade crochet business in Colombia. It shows w
 - No cart, checkout, payment, or accounts on the site.
 - The catalog is maintained by hand by a non-technical owner: one line per product in `js/productos.js`; photos in `img/<categoría>/` (`img/amigurumis/`, `img/accesorios/`, `img/hogar-y-vida/`). That editing flow (described in README.md) must stay simple.
 - Category filters, their counts, the "Ver todos" button and the total in the hero are generated from `js/productos.js`: a new category needs no HTML or CSS change.
-- Published on GitHub Pages at https://julianlmz.github.io/lumi/ (the `og:url`, `og:image` and canonical in `index.html` point there).
+- Published on Cloudflare Workers (auto-deploys from `main`) at https://lumi.lumicrochet.workers.dev/ (the `og:url`, `og:image` and canonical in `index.html` point there).
 
 ## Capabilities and Constraints
 

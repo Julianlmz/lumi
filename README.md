@@ -2,14 +2,14 @@
 
 Página web de **Lumi**, un emprendimiento de crochet hecho a mano por encargo en Colombia: amigurumis, accesorios y detalles para el hogar. Los pedidos se hacen por WhatsApp.
 
-🔗 **Página publicada:** https://julianlmz.github.io/lumi/
+🔗 **Página publicada:** https://lumi.lumicrochet.workers.dev/
 
 ## Tecnologías
 
 - HTML, CSS y JavaScript, sin frameworks ni proceso de compilación.
 - Kit de diseño y animaciones de [taste-skill](https://github.com/leonxlnx/taste-skill) en `assets/`.
 - Fuentes de Google Fonts: Fraunces (títulos) y Nunito (texto).
-- Publicada con GitHub Pages.
+- Publicada con Cloudflare (Workers), que se actualiza sola con cada `git push` a `main`.
 
 ## Estructura
 
