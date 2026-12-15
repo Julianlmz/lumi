@@ -114,6 +114,106 @@ h2 {
     color: var(--blanco);
 }
 
+.boton:focus-visible {
+    outline: 3px solid var(--cafe);
+    outline-offset: 3px;
+}
+
+/* ===== Pedido personalizado y cómo pedir ===== */
+.encargo {
+    padding-top: 0;
+}
+
+.encargo-panel {
+    display: grid;
+    gap: 2.5rem;
+    background: var(--blush);
+    border-radius: 24px;
+    padding: 2.5rem 1.5rem;
+}
+
+.encargo h2 {
+    text-align: left;
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.encargo h2 span {
+    display: block;
+}
+
+.encargo-idea p {
+    font-size: 1.1rem;
+    max-width: 34ch;
+    margin-bottom: 1.75rem;
+}
+
+.boton-oscuro {
+    background: var(--cafe);
+    color: var(--blanco);
+    min-height: 44px;
+}
+
+.boton-oscuro:hover {
+    background: var(--rosa-oscuro);
+}
+
+@media (max-width: 759px) {
+    .boton-oscuro {
+        display: block;
+        text-align: center;
+        padding-inline: 1.25rem;
+    }
+}
+
+.como-pedir h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.como-pedir ol {
+    list-style: none;
+    counter-reset: paso;
+    display: grid;
+    gap: 1rem;
+}
+
+.como-pedir li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.como-pedir li::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--cafe);
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    line-height: 1;
+}
+
+@media (min-width: 760px) {
+    .encargo-panel {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 3.5rem;
+    }
+
+    .como-pedir {
+        padding-left: 3rem;
+        border-left: 1px solid rgba(74, 59, 53, 0.2);
+    }
+}
+
 .productos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

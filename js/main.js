@@ -5,9 +5,12 @@ function formatearPrecio(precio) {
     return "$" + precio.toLocaleString("es-CO");
 }
 
+function enlaceWhatsApp(mensaje) {
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+}
+
 function crearTarjeta(producto) {
-    const mensaje = encodeURIComponent(`Hola Lumi, me interesa este producto: ${producto.nombre}`);
-    const enlace = `https://wa.me/${WHATSAPP}?text=${mensaje}`;
+    const enlace = enlaceWhatsApp(`Hola Lumi, me interesa este producto: ${producto.nombre}`);
 
     return `
         <article class="tarjeta">
@@ -23,3 +26,8 @@ function crearTarjeta(producto) {
 }
 
 contenedor.innerHTML = productos.map(crearTarjeta).join("");
+
+// Botones fuera del catálogo (como "Contar mi idea"): el mensaje va en data-whatsapp
+document.querySelectorAll("[data-whatsapp]").forEach((boton) => {
+    boton.href = enlaceWhatsApp(boton.dataset.whatsapp);
+});
