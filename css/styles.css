@@ -10,6 +10,9 @@
     --rosa-oscuro: #8E5F4E;   
     --borde: #EADFD5;
     --blanco: #FFFFFF;
+
+    /* Curva de salida fuerte para animaciones de interfaz (arranca rápido, frena suave) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
@@ -338,6 +341,11 @@ h2 {
     font-weight: 600;
     cursor: pointer;
     min-height: 44px;
+    transition: background 0.2s, color 0.2s, transform 140ms var(--ease-out);
+}
+
+.ver-mas:active {
+    transform: scale(0.97);
 }
 
 .tarjeta {
@@ -405,12 +413,25 @@ h2 {
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    /* Color: 200ms "ease" (cambio de color). Presión: 140ms con curva de salida fuerte */
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        transform 140ms var(--ease-out);
 }
 
-.filtro:hover {
-    background: var(--blush);
-    border-color: var(--blush);
+/* Al presionar, el chip se hunde un poco: confirma el toque antes de que cambien las tarjetas */
+.filtro:active {
+    transform: scale(0.96);
+}
+
+/* El color de "hover" solo en dispositivos con mouse (en celular se quedaría pegado al tocar) */
+@media (hover: hover) and (pointer: fine) {
+    .filtro:hover {
+        background: var(--blush);
+        border-color: var(--blush);
+    }
 }
 
 .filtro[aria-pressed="true"] {
@@ -583,5 +604,19 @@ footer {
 
     section {
         padding: 3rem 1rem;
+    }
+}
+
+/* Movimiento reducido: sin hundimientos, elevaciones ni desplazamiento suave.
+   Los cambios de color y los desvanecidos se mantienen (ayudan a entender el cambio). */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .filtro:active,
+    .ver-mas:active,
+    .tarjeta:hover {
+        transform: none;
     }
 }

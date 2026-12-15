@@ -9,6 +9,66 @@ const TODOS = "Todos";
 let categoriaActiva = TODOS;
 let listaAbierta = false;
 
+// ===== Animaciones (Web Animations API, sin librerías) =====
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+let cambioEnCurso = 0; // permite interrumpir un cambio si tocan otro filtro a mitad de camino
+
+function esperar(animaciones) {
+    return Promise.all(animaciones.map((animacion) => animacion.finished.catch(() => {})));
+}
+
+// Salida: las tarjetas se desvanecen y bajan apenas. Sin "from": parte del estado actual,
+// así un segundo toque a mitad de la salida no hace saltar nada.
+function animarSalida(tarjetas) {
+    if (movimientoReducido.matches) return Promise.resolve();
+    return esperar(tarjetas.map((tarjeta) => tarjeta.animate(
+        [{ opacity: 0, transform: "translateY(6px) scale(0.98)" }],
+        { duration: 150, easing: EASE_OUT, fill: "forwards" }
+    )));
+}
+
+// Entrada: aparecen subiendo un poco, una tras otra (escalonado con tope para no hacer esperar)
+function animarEntrada(tarjetas) {
+    tarjetas.forEach((tarjeta, i) => {
+        if (movimientoReducido.matches) {
+            tarjeta.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease" });
+            return;
+        }
+        tarjeta.animate(
+            [
+                { opacity: 0, transform: "translateY(10px) scale(0.98)" },
+                { opacity: 1, transform: "none" },
+            ],
+            { duration: 260, delay: Math.min(i, 6) * 40, easing: EASE_OUT, fill: "backwards" }
+        );
+    });
+}
+
+function tarjetasVisibles(desde = 0) {
+    return [...contenedor.children].slice(desde).filter((tarjeta) => tarjeta.offsetParent !== null);
+}
+
+async function cambiarCatalogo() {
+    const id = ++cambioEnCurso;
+    await animarSalida([...contenedor.children]);
+    if (id !== cambioEnCurso) return; // llegó otro toque: ese manda
+
+    const botonVisibleAntes = !botonVerMas.hidden;
+    mostrarCatalogo();
+    animarEntrada(tarjetasVisibles());
+
+    // El botón "Ver todos" reaparece suave cuando se vuelve a "Todos"
+    if (!botonVisibleAntes && !botonVerMas.hidden) {
+        botonVerMas.animate(
+            movimientoReducido.matches
+                ? [{ opacity: 0 }, { opacity: 1 }]
+                : [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+            { duration: 220, delay: 120, easing: EASE_OUT, fill: "backwards" }
+        );
+    }
+}
+
 function formatearPrecio(precio) {
     if (precio === null) return "Precio a consultar";
     return "$" + precio.toLocaleString("es-CO");
@@ -73,12 +133,14 @@ function crearFiltros() {
         const boton = evento.target.closest(".filtro");
         if (!boton || boton.dataset.categoria === categoriaActiva) return;
 
-        categoriaActiva = boton.dataset.categoria;
+        // El chip cambia al instante (respuesta inmediata); las tarjetas siguen con su animación
+        const nuevaCategoria = boton.dataset.categoria;
         filtros.querySelectorAll(".filtro").forEach((filtro) => {
             filtro.setAttribute("aria-pressed", filtro === boton);
         });
 
-        mostrarCatalogo();
+        categoriaActiva = nuevaCategoria;
+        cambiarCatalogo();
 
         const cantidad = categoriaActiva === TODOS ? productos.length : conteo.get(categoriaActiva);
         const palabra = cantidad === 1 ? "diseño" : "diseños";
@@ -89,8 +151,25 @@ function crearFiltros() {
 }
 
 botonVerMas.addEventListener("click", () => {
+    if (listaAbierta) return; // evita un doble toque mientras el botón se desvanece
     listaAbierta = true;
-    mostrarCatalogo();
+    contenedor.classList.remove("recortado");
+
+    // Solo las tarjetas nuevas (de la 9 en adelante) entran; las que ya se veían no se mueven
+    animarEntrada(tarjetasVisibles(VISIBLES_AL_INICIO));
+
+    // El botón se despide con un desvanecido corto y luego deja de ocupar espacio
+    if (movimientoReducido.matches) {
+        botonVerMas.hidden = true;
+        return;
+    }
+    botonVerMas.animate(
+        [{ opacity: 0, transform: "scale(0.97)" }],
+        { duration: 150, easing: EASE_OUT, fill: "forwards" }
+    ).finished.then((animacion) => {
+        botonVerMas.hidden = true;
+        animacion.cancel();
+    }).catch(() => {});
 });
 
 crearFiltros();
