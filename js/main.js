@@ -175,6 +175,16 @@ botonVerMas.addEventListener("click", () => {
 crearFiltros();
 mostrarCatalogo();
 
+// Indica si quedan chips escondidos a la derecha (para mostrar el desvanecido)
+function revisarDesbordeFiltros() {
+    const faltaPorVer = filtros.scrollWidth - filtros.clientWidth - filtros.scrollLeft > 4;
+    filtros.classList.toggle("hay-mas", faltaPorVer);
+}
+
+filtros.addEventListener("scroll", revisarDesbordeFiltros, { passive: true });
+window.addEventListener("resize", revisarDesbordeFiltros);
+revisarDesbordeFiltros();
+
 // Botones fuera del catálogo (como "Contar mi idea"): el mensaje va en data-whatsapp
 document.querySelectorAll("[data-whatsapp]").forEach((boton) => {
     boton.href = enlaceWhatsApp(boton.dataset.whatsapp);
