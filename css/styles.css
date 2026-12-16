@@ -1059,3 +1059,21 @@ main [data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit {
         transition: none !important;
     }
 }
+
+/* ===== 13. Enlaces legales en el pie de página ===== */
+.footer__legales {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.9;
+}
+
+.footer__legales a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    opacity: 0.85;
+}
+
+.footer__legales a:hover {
+    opacity: 1;
+}
